@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Panel — VIP Spa Antalya</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="admin-body">
+  <div class="admin-wrap" id="loginView">
+    <form class="admin-card" id="loginForm">
+      <h1>🔐 Admin Girişi</h1>
+      <label>
+        Şifre
+        <input type="password" id="passInput" required placeholder="Şifre" />
+      </label>
+      <button type="submit" class="btn btn-primary btn-block">Giriş Yap</button>
+      <p class="admin-hint">Varsayılan şifre: <code>admin123</code> — bu demoda istemci tarafında tutulur, canlıya çıkmadan önce gerçek bir backend ile değiştirilmelidir.</p>
+    </form>
+  </div>
+
+  <div class="admin-wrap" id="panelView" hidden>
+    <header class="admin-top">
+      <span class="logo">VIP <span>Spa</span> — Admin</span>
+      <div>
+        <a href="index.html" class="btn btn-ghost">Siteyi Gör</a>
+        <button class="btn btn-outline" id="logoutBtn">Çıkış</button>
+      </div>
+    </header>
+
+    <div class="admin-tabs">
+      <button class="tab active" data-tab="galeri">🖼️ Galeri</button>
+      <button class="tab" data-tab="kampanya">🎁 Kampanyalar</button>
+      <button class="tab" data-tab="ayarlar">⚙️ Ayarlar</button>
+    </div>
+
+    <section class="admin-panel" id="tab-galeri">
+      <div class="admin-card">
+        <h2>Görsel Ekle</h2>
+        <form id="galleryForm" class="admin-form">
+          <label>
+            Görsel yükle (dosya)
+            <input type="file" id="galleryFile" accept="image/*" />
+          </label>
+          <label>
+            veya Görsel URL
+            <input type="url" id="galleryUrl" placeholder="https://…/foto.jpg" />
+          </label>
+          <label>
+            Açıklama
+            <input type="text" id="galleryAlt" placeholder="Örn: Masaj odası" required />
+          </label>
+          <button type="submit" class="btn btn-primary">Galeriye Ekle</button>
+        </form>
+      </div>
+      <div class="admin-card">
+        <h2>Mevcut Görseller</h2>
+        <div id="galleryList" class="admin-list"></div>
+      </div>
+    </section>
+
+    <section class="admin-panel" id="tab-kampanya" hidden>
+      <div class="admin-card">
+        <h2>Kampanya Ekle</h2>
+        <form id="campaignForm" class="admin-form">
+          <label>
+            Başlık
+            <input type="text" id="campaignTitle" placeholder="Örn: Hafta İçi İndirim" required />
+          </label>
+          <label>
+            Açıklama
+            <textarea id="campaignText" rows="3" placeholder="Kampanya detayı" required></textarea>
+          </label>
+          <button type="submit" class="btn btn-primary">Kampanya Ekle</button>
+        </form>
+      </div>
+      <div class="admin-card">
+        <h2>Mevcut Kampanyalar</h2>
+        <div id="campaignList" class="admin-list"></div>
+      </div>
+    </section>
+
+    <section class="admin-panel" id="tab-ayarlar" hidden>
+      <div class="admin-card">
+        <h2>İletişim &amp; WhatsApp</h2>
+        <form id="settingsForm" class="admin-form">
+          <label>
+            WhatsApp numarası (uluslararası, boşluksuz)
+            <input type="text" id="setWhatsapp" placeholder="905xxxxxxxxx" required />
+          </label>
+          <label>
+            Görünen telefon
+            <input type="text" id="setPhone" placeholder="+90 (242) 000 00 00" required />
+          </label>
+          <label>
+            Adres
+            <input type="text" id="setAddress" required />
+          </label>
+          <button type="submit" class="btn btn-primary">Kaydet</button>
+        </form>
+      </div>
+    </section>
+  </div>
+
+  <script src="store.js"></script>
+  <script src="admin.js"></script>
+</body>
+</html>
